@@ -1,0 +1,93 @@
+<p-dialog 
+    [(visible)]="visible" 
+    [modal]="true" 
+    [header]="`Sensor Config (${configId})`"
+    [style]="{ width: '680px', maxWidth: '100vw' }"
+    [breakpoints]="{ '768px': '100vw' }"
+    [draggable]="false"
+    (onHide)="closeDialog()"
+>
+    @if (configSensorService.loading$()) {
+        <p class="dialog-status">Loading sensor config...</p>
+    } @else {
+        <form class="sensor-config-form" [formGroup]="form" (ngSubmit)="save()">
+            <label>
+                <span>Device ID (hex)</span>
+                <div class="input-prefix-group" [class.input-invalid]="form.controls.deviceIDHex.invalid && form.controls.deviceIDHex.touched">
+                    <span class="input-prefix">0x</span>
+                    <input pInputText type="text" formControlName="deviceIDHex" placeholder="A1" />
+                </div>
+                @if (form.controls.deviceIDHex.touched) {
+                    @if (form.controls.deviceIDHex.hasError('required')) {
+                        <span class="field-error">Device ID is required.</span>
+                    } @else if (form.controls.deviceIDHex.hasError('pattern')) {
+                        <span class="field-error">Must be a valid hexadecimal value.</span>
+                    }
+                }
+            </label>
+
+            <label>
+                <span>Channel</span>
+                <p-select formControlName="channel" [options]="[0, 1, 2, 3]" />
+            </label>
+
+            <label>
+                <span>Code</span>
+                <input type="text" pInputText formControlName="code" [class.input-invalid]="form.controls.code.invalid && form.controls.code.touched" />
+                @if (form.controls.code.touched) {
+                    @if (form.controls.code.hasError('required')) {
+                        <span class="field-error">Code is required.</span>
+                    } @else if (form.controls.code.hasError('maxlength')) {
+                        <span class="field-error">Code must be at most 4 characters.</span>
+                    }
+                }
+            </label>
+
+            <label>
+                <span>Name</span>
+                <input type="text" pInputText formControlName="name" [class.input-invalid]="form.controls.name.invalid && form.controls.name.touched" />
+                @if (form.controls.name.touched) {
+                    @if (form.controls.name.hasError('required')) {
+                        <span class="field-error">Name is required.</span>
+                    } @else if (form.controls.name.hasError('maxlength')) {
+                        <span class="field-error">Name must be at most 15 characters.</span>
+                    }
+                }
+            </label>
+
+            <label class="toggle-field">
+                <span>Has Humidity</span>
+                <p-toggleswitch formControlName="hasHumidity" />
+            </label>
+
+            <label>
+                <span>Correction (°C)</span>
+                <p-inputnumber formControlName="correction" [showButtons]="true" buttonLayout="horizontal" [useGrouping]="false" 
+                [minFractionDigits]="1" [maxFractionDigits]="1" spinnerMode="horizontal" [step]="0.1" />
+            </label>
+
+            <label>
+                <span>Max Valid Temperature Rate (°C/minute)</span>
+                <p-inputnumber formControlName="maxValidDelta" [showButtons]="true" buttonLayout="horizontal" [useGrouping]="false" 
+                [minFractionDigits]="1" [maxFractionDigits]="1" spinnerMode="horizontal" [step]="0.1" />
+            </label>
+
+            <label>
+                <span>Timeout Interval (minutes)</span>
+                <p-inputnumber formControlName="maxValidInterval" [showButtons]="true" buttonLayout="horizontal" [useGrouping]="false" 
+                [minFractionDigits]="0" [maxFractionDigits]="0" spinnerMode="horizontal" [step]="1" />
+            </label>
+
+            @if (errorMessage) {
+                <p class="form-error">{{ errorMessage }}</p>
+            }
+        </form>
+
+        <div class="dialog-actions">
+            <p-button type="button" severity="secondary" (click)="closeDialog()">Cancel</p-button>
+            <p-button type="button" [disabled]="form.invalid || isSaving" (click)="save()">
+                {{ isSaving ? 'Saving...' : 'Save' }}
+            </p-button>
+        </div>
+    }
+</p-dialog>

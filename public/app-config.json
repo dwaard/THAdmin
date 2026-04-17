@@ -1,0 +1,4 @@
+{
+  "_comment": "Use a same-origin proxy path in production to avoid browser CORS issues.",
+  "deviceURL": "/device-api"
+}

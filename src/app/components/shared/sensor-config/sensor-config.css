@@ -1,0 +1,102 @@
+.sensor-config-form {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.75rem;
+}
+
+.sensor-config-form label {
+	display: grid;
+	gap: 0.35rem;
+	font-size: 0.78rem;
+	color: #b8d2e7;
+}
+
+.sensor-config-form input[type='text'],
+.sensor-config-form input[type='number'],
+.sensor-config-form select {
+	width: 100%;
+	padding: 0.45rem 0.55rem;
+	border-radius: 8px;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	background: rgba(255, 255, 255, 0.08);
+	color: #f4fbff;
+}
+
+.sensor-config-form select option {
+	background: #0f2b41;
+	color: #f4fbff;
+}
+
+.input-prefix-group {
+	display: flex;
+	align-items: stretch;
+	border-radius: 8px;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	overflow: hidden;
+}
+
+.input-prefix-group input {
+	flex: 1;
+	border: none !important;
+	border-radius: 0 !important;
+	background: rgba(255, 255, 255, 0.08);
+}
+
+.input-prefix {
+	display: flex;
+	align-items: center;
+	padding: 0 0.5rem;
+	background: rgba(255, 255, 255, 0.06);
+	border-right: 1px solid rgba(255, 255, 255, 0.2);
+	color: #b8d2e7;
+	font-size: 0.82rem;
+	font-family: monospace;
+	user-select: none;
+	cursor: default;
+}
+
+.toggle-field {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.55rem;
+}
+
+.form-error {
+	grid-column: 1 / -1;
+	margin: 0;
+	font-size: 0.74rem;
+	color: #ffd6a2;
+}
+
+.field-error {
+	margin-top: 0.2rem;
+	font-size: 0.68rem;
+	color: #ff9e7a;
+}
+
+.input-invalid,
+.sensor-config-form input.input-invalid {
+	border-color: #ff9e7a !important;
+}
+
+.dialog-status {
+	margin: 0;
+	padding: 0.75rem 0;
+	text-align: center;
+	color: #b8d2e7;
+	font-size: 0.9rem;
+}
+
+.dialog-actions {
+	display: flex;
+	gap: 0.75rem;
+	justify-content: flex-end;
+	margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+	.sensor-config-form {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

@@ -36,6 +36,26 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+## Production API Routing (No CORS)
+
+In production, keep the frontend API base path as `/device-api` in `public/app-config.json`.
+Do not set a full `http://...` URL there, because that triggers browser cross-origin requests.
+
+Use a reverse proxy on the same origin instead:
+
+1. Build and deploy the app from `dist/THAdmin/browser`.
+2. Use the example config in `deploy/nginx.conf.example`.
+3. Change only the `set $device_upstream ...;` value when the device IP changes.
+4. Reload Nginx.
+
+Example commands:
+
+```bash
+sudo cp deploy/nginx.conf.example /etc/nginx/conf.d/thadmin.conf
+sudo nginx -t
+sudo systemctl reload nginx
+```
+
 ## Running unit tests
 
 To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:

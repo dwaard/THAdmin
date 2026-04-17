@@ -1,0 +1,29 @@
+server {
+    listen 80;
+    server_name _;
+
+    root /var/www/thadmin;
+    index index.html;
+
+    # Change only this line when the device IP changes.
+    set $device_upstream http://192.168.8.111;
+
+    # Angular SPA: serve static files and fallback to index.html.
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Backend proxy path used by the Angular app.
+    location /device-api/ {
+        proxy_pass $device_upstream/;
+        proxy_http_version 1.1;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # Optional: adjust if your device keeps connections open for long polling.
+        proxy_read_timeout 60s;
+    }
+}

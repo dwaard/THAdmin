@@ -1,0 +1,129 @@
+.config-form {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.75rem;
+	padding: 1rem;
+}
+
+.form-field {
+	display: grid;
+	gap: 0.35rem;
+	font-size: 0.78rem;
+	color: #b8d2e7;
+}
+
+.form-field span {
+	font-weight: 500;
+}
+
+.form-field :deep(p-select),
+.form-field :deep(p-inputnumber) {
+	width: 100%;
+}
+
+.level-option {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-width: 0;
+}
+
+.level-option-copy {
+	display: grid;
+	gap: 0.1rem;
+	min-width: 0;
+}
+
+.level-option-label {
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: #f4fbff;
+}
+
+.level-option-hint {
+	font-size: 0.72rem;
+	color: #8fb4cf;
+}
+
+.level-option-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 1;
+	flex: 0 0 1.75rem;
+	border: 1px solid transparent;
+	background: rgba(255, 255, 255, 0.08);
+	color: #f4fbff;
+}
+
+.level-option-selected .level-option-hint {
+	display: none;
+}
+
+.tone-none .level-option-icon {
+	background: rgba(148, 163, 184, 0.16);
+	border-color: rgba(148, 163, 184, 0.3);
+	color: #d7e0ea;
+}
+
+.tone-trace .level-option-icon {
+	background: rgba(56, 189, 248, 0.16);
+	border-color: rgba(56, 189, 248, 0.34);
+	color: #8edfff;
+}
+
+.tone-debug .level-option-icon {
+	background: rgba(59, 130, 246, 0.16);
+	border-color: rgba(59, 130, 246, 0.34);
+	color: #9ac0ff;
+}
+
+.tone-info .level-option-icon {
+	background: rgba(34, 197, 94, 0.16);
+	border-color: rgba(34, 197, 94, 0.34);
+	color: #8de2aa;
+}
+
+.tone-warning .level-option-icon {
+	background: rgba(245, 158, 11, 0.16);
+	border-color: rgba(245, 158, 11, 0.34);
+	color: #ffd089;
+}
+
+.tone-error .level-option-icon {
+	background: rgba(239, 68, 68, 0.16);
+	border-color: rgba(239, 68, 68, 0.34);
+	color: #ff9d9d;
+}
+
+.tone-critical .level-option-icon {
+	background: rgba(217, 70, 239, 0.16);
+	border-color: rgba(217, 70, 239, 0.34);
+	color: #f2a4ff;
+}
+
+.form-error {
+	margin: 0;
+	font-size: 0.74rem;
+	color: #ffd6a2;
+}
+
+.dialog-status {
+	margin: 0;
+	padding: 0.75rem 0;
+	text-align: center;
+	color: #b8d2e7;
+	font-size: 0.9rem;
+}
+
+.dialog-actions {
+	display: flex;
+	gap: 0.75rem;
+	justify-content: flex-end;
+	margin-top: 1rem;
+}

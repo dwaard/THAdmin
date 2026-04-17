@@ -1,0 +1,92 @@
+<p-dialog 
+    [(visible)]="visible" 
+    [modal]="true" 
+    header="Global Configuration"
+    [style]="{ width: '680px', maxWidth: '100vw' }"
+    [breakpoints]="{ '768px': '100vw' }"
+    [contentStyle]="{ overflow: 'visible' }"
+    [draggable]="false"
+    (onHide)="closeDialog()"
+>
+    @if (configService.loading$()) {
+        <p class="dialog-status">Loading configuration...</p>
+    } @else {
+        <form class="config-form" [formGroup]="form" (ngSubmit)="save()">
+            <label class="form-field">
+                <span>Telnet Log Level</span>
+                <p-select 
+                    formControlName="telnetLogLevel" 
+                    [options]="logLevelOptions"
+                    optionLabel="label"
+                    optionValue="value"
+                    [appendTo]="'body'"
+                >
+                    <ng-template #selectedItem let-selectedOption>
+                        @if (getLogLevelOption(selectedOption); as selectedLevel) {
+                            <div class="level-option level-option-selected" [class]="'level-option level-option-selected ' + selectedLevel.tone">
+                                <span class="level-option-icon">{{ selectedLevel.icon }}</span>
+                                <span class="level-option-label">{{ selectedLevel.label }}</span>
+                            </div>
+                        }
+                    </ng-template>
+
+                    <ng-template #item let-option>
+                        <div class="level-option" [class]="'level-option ' + option.tone">
+                            <span class="level-option-icon">{{ option.icon }}</span>
+                            <span class="level-option-copy">
+                                <span class="level-option-label">{{ option.label }}</span>
+                                <span class="level-option-hint">{{ option.hint }}</span>
+                            </span>
+                        </div>
+                    </ng-template>
+                </p-select>
+            </label>
+
+            <label class="form-field">
+                <span>ThingSpeak Log Level</span>
+                <p-select 
+                    formControlName="thingSpeakLogLevel" 
+                    [options]="logLevelOptions"
+                    optionLabel="label"
+                    optionValue="value"
+                    [appendTo]="'body'"
+                >
+                    <ng-template #selectedItem let-selectedOption>
+                        @if (getLogLevelOption(selectedOption); as selectedLevel) {
+                            <div class="level-option level-option-selected" [class]="'level-option level-option-selected ' + selectedLevel.tone">
+                                <span class="level-option-icon">{{ selectedLevel.icon }}</span>
+                                <span class="level-option-label">{{ selectedLevel.label }}</span>
+                            </div>
+                        }
+                    </ng-template>
+
+                    <ng-template #item let-option>
+                        <div class="level-option" [class]="'level-option ' + option.tone">
+                            <span class="level-option-icon">{{ option.icon }}</span>
+                            <span class="level-option-copy">
+                                <span class="level-option-label">{{ option.label }}</span>
+                                <span class="level-option-hint">{{ option.hint }}</span>
+                            </span>
+                        </div>
+                    </ng-template>
+                </p-select>
+            </label>
+
+            <label class="form-field">
+                <span>Version</span>
+                <p-inputnumber formControlName="version" [showButtons]="false" [disabled]="true" />
+            </label>
+
+            @if (errorMessage) {
+                <p class="form-error">{{ errorMessage }}</p>
+            }
+        </form>
+
+        <div class="dialog-actions">
+            <p-button pButton type="button" severity="secondary" (click)="closeDialog()">Cancel</p-button>
+            <p-button pButton type="button" [disabled]="form.invalid || isSaving" (click)="save()">
+                {{ isSaving ? 'Saving...' : 'Save' }}
+            </p-button>
+        </div>
+    }
+</p-dialog>

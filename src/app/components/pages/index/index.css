@@ -1,0 +1,94 @@
+:host {
+	display: block;
+	min-height: 100%;
+}
+
+.status-page {
+	position: relative;
+	min-height: 100vh;
+	padding: clamp(1rem, 2vw, 1.75rem);
+	background:
+		radial-gradient(circle at 15% 10%, rgba(143, 227, 255, 0.24), transparent 42%),
+		radial-gradient(circle at 85% 18%, rgba(135, 188, 230, 0.25), transparent 34%),
+		linear-gradient(165deg, #0f2d45 0%, #174768 46%, #1f5f8a 100%);
+}
+
+.status-page::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 42%);
+	pointer-events: none;
+}
+
+.status-header {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 1rem;
+}
+
+.status-header h1 {
+	margin: 0;
+	font-size: 1.25rem;
+	color: #f4fbff;
+	font-weight: 600;
+}
+
+.settings-button {
+	width: 2rem;
+	height: 2rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.08);
+	color: #f4fbff;
+	font-size: 1rem;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.settings-button:hover {
+	border-color: rgba(255, 255, 255, 0.35);
+	background: rgba(255, 255, 255, 0.12);
+}
+
+.settings-button:active {
+	background: rgba(255, 255, 255, 0.15);
+}
+
+.status-grid {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 1rem;
+	align-items: start;
+}
+
+app-sensor-status {
+	display: block;
+	min-width: 0;
+}
+
+@media (min-width: 1024px) {
+	.status-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1280px) {
+	.status-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
+	.status-page {
+		padding: 0.85rem;
+	}
+}

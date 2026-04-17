@@ -1,0 +1,14 @@
+<section class="status-page" aria-label="Sensor overview">
+    <header class="status-header">
+        <h1>Sensors</h1>
+        <button class="settings-button" (click)="openGlobalConfigDialog()" aria-label="Global settings">⚙️</button>
+    </header>
+
+    <div class="status-grid">
+        @for (sensor of statusService.list$().sort((a, b) => a.displayID - b.displayID); track sensor.id) {
+            <app-sensor-status [sensor]="sensor"></app-sensor-status>
+        }
+    </div>
+
+    <app-global-config [visible]="isGlobalConfigDialogOpen" (closed)="closeGlobalConfigDialog()" />
+</section>
